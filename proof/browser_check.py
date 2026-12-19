@@ -83,7 +83,11 @@ def exercise(page):
             assert js("return get('glyphs').querySelector('.reject') !== null")
             js("get('toggle').click()")
             assert js("return get('probs').hidden && !!document.querySelector('.pending')")
-            js("document.dispatchEvent(new KeyboardEvent('keydown',{key:' '}))")
+            # Send real key events to the active browser element. A synthetic event dispatched
+            # directly on Document has no Element.closest and cannot model a user's keypress.
+            post("actions", actions=[{"type": "key", "id": "keyboard", "actions": [
+                {"type": "keyDown", "value": " "}, {"type": "keyUp", "value": " "}
+            ]}])
             assert js("return !get('probs').hidden && !!document.querySelector('.edit')")
             js("get('glyphs').querySelector('button').click()")
             assert js("return get('annotation').textContent === 'Kept in ink'")
