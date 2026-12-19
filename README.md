@@ -16,6 +16,16 @@
 
 Each modern component is written by hand and switched by config, so an ablation study can measure what each one is worth. One test checks that KV-cache decoding matches a full forward pass for every architecture variant, which is the bug that usually ships without anyone noticing.
 
+## Inspect speculative decoding in a browser
+
+[First Proof](proof/README.md) runs the trained character model in a browser worker. Step through a draft, inspect a rejected character and see which attention cache entries were discarded. Time direct and speculative decoding on your own device.
+
+```sh
+python proof/build.py
+```
+
+Open `First-Proof.html` locally. The build uses only the Python standard library and the checked-in checkpoint. The reader needs no server or account.
+
 ## What is in it
 
 - **The Llama recipe, from scratch.** Rotary embeddings, RMSNorm and a SwiGLU MLP, each written directly and unit tested. `test_rope.py` checks that RoPE preserves norms and depends only on relative position.
